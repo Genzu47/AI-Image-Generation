@@ -1,0 +1,219 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Inter", sans-serif;
+}
+
+body {
+    background-image: url('IMG.png');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    min-height: 100vh;
+}
+
+.container {
+    background: rgba(255, 255, 255, 0.8);
+    width: 900px;
+    padding: 32px;
+    border-radius: 23px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    max-width: 90%;
+}
+
+.container ::before {
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 5px;
+    background: var(--color-gradient);
+}
+
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.header .logo-wrapper {
+    display: flex;
+    gap: 18px;
+    align-items: center;
+}
+
+.header .logo-wrapper .logo {
+    width: 55px;
+    height: 56px;
+    display: flex;
+    cursor: pointer;
+    border: 1px solid var(--color-gradient);
+    align-items: center;
+    justify-content: center;
+    background: var(--color-gradient);
+    border-radius: 50%;
+    transition: all 0.3s ease;
+}
+
+.header .theme-toggle:hover {
+    color: var(--color-gradient);
+    transform: translatey(-2px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.content {
+    margin-top: 30px;
+}
+
+.content .prompt-container {
+    width: 100%;
+    margin-bottom: 20px;
+    display: flex;
+}
+
+.prompt-container .prompt-input {
+    width: 100%;
+    line-height: 1.6;
+    min-height: 120px;
+    padding: 16px 20px;
+    border-radius: 15px;
+    border: 1px var(--color-gradient);
+    font-size: 1.05rem;
+    transition: all 0.3s ease;
+}
+
+.prompt-container .prompt-input:focus {
+    border-color: var(--color-gradient);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+    outline: none;
+}
+
+.prompt-container .prompt-btn {
+    right: 15px;
+    bottom: 15px;
+    height: 35px;
+    width: 35px;
+    border: none;
+    color: #0c0b0b;
+    font-size: 0.75rem;
+    border-radius: 50%;
+    opacity: 0.8;
+    background-color: var(--color-gradient);
+}
+
+.prompt-container .prompt-btn:hover {
+    opacity: 1;
+    transform: translatey(-2px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.content .prompt-action {
+    display: flex;
+    flex-direction: row;
+    gap: 15px;
+}
+
+.prompt-action .select-wrapper {
+    display: flex;
+    gap: 15px;
+    flex-direction: row;
+}
+
+.prompt-action :where(.custom-select, .generate-btn, .aspect-ratio, .image-count) {
+    cursor: pointer;
+    padding: 12px 20px;
+    font-size: 1rem;
+    border-radius: 10px;
+    background: var(--color-input);
+    border: 1px solid var(--color-gradient);
+    border-color: var(--color-gradient);
+    box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1);
+}
+
+.prompt-action .generate-btn {
+    display: flex;
+    gap: 12px;
+    margin-left: auto;
+    font-weight: 500;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 25px;
+    border: 1px solid var(--color-gradient);
+    background-color: #d02ee9;
+}
+
+.prompt-action .generate-btn:hover {
+    background-color: #d02ee9;
+    transform: translatey(-2px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.content .gallery {
+    display: grid;
+    gap: 15px;
+    margin-top: 30px;
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+}
+
+.gallery .image-card {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 1;
+    border-radius: 16px;
+    background-color: var(--color-input);
+    border: 1px solid var(--color-gradient);
+    transition: all 0.5s ease;
+}
+
+.gallery .image-card:hover {
+    transform: translatey(-5px);
+    box-shadow: 0 10px 15px rgba(0, 0, 0, 0.2);
+}
+
+.gallery .image-card .result-img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.gallery .image-card .img-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 20px;
+    display: flex;
+    opacity: 0;
+    pointer-events: none;
+    justify-content: flex-end;
+    background-color: var(--color-gradient);
+    z-index: 1;
+    transition: all 0.3s ease;
+}
+
+.gallery .image-card:hover .img-overlay {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.gallery .image-card .img-download-btn {
+    height: 45px;
+    width: 45px;
+    backdrop-filter: blur(5px);
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    background: rgba(255, 255, 255, 0.8);
+    color: #111;
+}
+
+.gallery .image-card .img-download-btn:hover {
+    transform: scale(1.05);
+    background: rgba(255, 255, 255, 0.8);
+    box-shadow: inset 0 0 0 3px rgba(172, 2, 251, 0.8);
+}
